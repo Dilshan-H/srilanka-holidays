@@ -1,0 +1,54 @@
+name: Release calendars
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "ics/**" # Trigger when yearly calendars change
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Determine year range
+        id: years
+        run: |
+          first=$(ls ics/*.ics | grep -oP '\d{4}(?=\.ics)' | sort -n | head -1)
+          last=$(ls ics/*.ics | grep -oP '\d{4}(?=\.ics)' | sort -n | tail -1)
+          echo "range=$first-$last" >> "$GITHUB_OUTPUT"
+
+      - name: Merge yearly calendars
+        run: |
+          # Merge all yearly .ics files into one calendar
+          {
+            echo "BEGIN:VCALENDAR"
+            for file in ics/*.ics; do
+              sed -n '/BEGIN:VEVENT/,/END:VEVENT/p' "$file"
+            done
+            echo "END:VCALENDAR"
+          } > "current.ics"
+
+      - name: Create or update the fixed 'current' release
+        run: |
+          # A single fixed-tag release with persistent URL to the asset
+          if ! gh release view current > /dev/null 2>&1; then
+            gh release create current \
+              --title "ICS Current (${{ steps.years.outputs.range }})" \
+              --notes "Combined holiday calendar, always up to date. \`current.ics\` is the stable link." \
+              --latest=false
+          else
+            gh release edit current \
+              --title "Current holiday calendar (${{ steps.years.outputs.range }})"
+          fi
+
+          # Upload the asset, replacing the existing one
+          gh release upload current "current.ics" --clobber

@@ -230,8 +230,9 @@ This section provides tentative holiday data files, which are available for earl
 
 ### iCalendar (ics) Format
 
-|    Year     | Download Link                                                         |
-| :---------: | --------------------------------------------------------------------- |
+|    Year     | Download Link                                                                                     |
+| :---------: | ------------------------------------------------------------------------------------------------- |
+|   Current   | https://github.com/Dilshan-H/srilanka-holidays/releases/download/current/current.ics               |
 |    2021     | https://github.com/Dilshan-H/srilanka-holidays/blob/main/ics/2021.ics |
 |    2022     | https://github.com/Dilshan-H/srilanka-holidays/blob/main/ics/2022.ics |
 |    2023     | https://github.com/Dilshan-H/srilanka-holidays/blob/main/ics/2023.ics |
