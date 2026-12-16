@@ -1,49 +1,63 @@
 # Add 'converters' to any changes within converter scripts
 converters:
-  - converters/*
+  - changed-files:
+      - any-glob-to-any-file: "converters/*"
 
 # Add 'ics' to any data upgrades or changes within ICS files
 ics:
-  - ics/*
+  - changed-files:
+      - any-glob-to-any-file: "ics/*"
 
 # Add 'csv' to any data upgrades or changes within CSV files
 csv:
-  - csv/*
+  - changed-files:
+      - any-glob-to-any-file: "csv/*"
 
 # Add 'xml' to any data upgrades or changes within XML files
 xml:
-  - xml/*
+  - changed-files:
+      - any-glob-to-any-file: "xml/*"
 
 # Add 'json' to any data upgrades or changes within JSON files
 json:
-  - json/*
+  - changed-files:
+      - any-glob-to-any-file: "json/*"
 
 # Add 'srcdata' to all changes in csv, ics, xml, and json directories
 srcdata:
-  - ics/*
-  - csv/*
-  - xml/*
-  - json/*
-  - Tentative-Holiday-Data/*
+  - changed-files:
+      - any-glob-to-any-file:
+          - "ics/*"
+          - "csv/*"
+          - "xml/*"
+          - "json/*"
+          - "Tentative-Holiday-Data/*"
 
 # Add 'api' to any changes within api
 api:
-  - main.py
-  - app.py
+  - changed-files:
+      - any-glob-to-any-file:
+          - "main.py"
+          - "app.py"
 
 # Add 'docs' to new documentation & related files
 docs:
-  - docs/*
-  - README.md
-  - LICENSE
-  - CONTRIBUTING.md
-  - CODE_OF_CONDUCT.md
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/*"
+          - "README.md"
+          - "LICENSE"
+          - "CONTRIBUTING.md"
+          - "CODE_OF_CONDUCT.md"
 
 # Add 'frontend' to any changes within frontend files
 frontend:
-  - public/*
+  - changed-files:
+      - any-glob-to-any-file: "public/*"
 
 # Add 'workflow' to any changes within workflow files
 workflow:
-  - .github/workflows/*
-  - .github/labeler.yml
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/*"
+          - ".github/labeler.yml"
