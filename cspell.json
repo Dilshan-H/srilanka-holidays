@@ -7,6 +7,7 @@
     "Adhi",
     "Alha",
     "Binara",
+    "CALSCALE",
     "csvfile",
     "Deepavali",
     "Dilshan",
@@ -20,6 +21,8 @@
     "Fossify",
     "hashlib",
     "hexdigest",
+    "hget",
+    "hincrby",
     "ical",
     "icalendar",
     "Madin",
@@ -31,6 +34,7 @@
     "Pongal",
     "Poson",
     "Poya",
+    "PRODID",
     "pydantic",
     "Ramazan",
     "redoc",
@@ -43,9 +47,7 @@
     "venv",
     "VERCEL",
     "Vesak",
-    "VEVENT",
-    "hget",
-    "hincrby"
+    "VEVENT"
   ],
   "ignoreWords": [],
   "import": []
