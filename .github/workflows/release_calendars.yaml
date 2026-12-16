@@ -96,9 +96,11 @@ jobs:
           mkdir -p downloads/ics
           cp current.ics downloads/ics/current.ics
 
+          # Stage changes
+          git add downloads/ics/current.ics
+
           # Commit changes if any
-          if ! git diff --quiet -- downloads/ics/current.ics; then
-            git add downloads/ics/current.ics
+          if ! git diff --cached --quiet -- downloads/ics/current.ics; then
             git commit -m "Update current.ics (${{ steps.years.outputs.range }})"
             
             # Force push
