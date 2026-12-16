@@ -42,3 +42,8 @@ docs:
 # Add 'frontend' to any changes within frontend files
 frontend:
   - public/*
+
+# Add 'workflow' to any changes within workflow files
+workflow:
+  - .github/workflows/*
+  - .github/labeler.yml

@@ -8,16 +8,22 @@ on:
       - "ics/**" # Trigger when yearly calendars change
   workflow_dispatch:
 
+concurrency:
+  group: release-calendars
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
+      pull-requests: write
     env:
       GH_TOKEN: ${{ github.token }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
       - name: Determine year range
         id: years
@@ -31,24 +37,83 @@ jobs:
           # Merge all yearly .ics files into one calendar
           {
             echo "BEGIN:VCALENDAR"
+            echo "VERSION:2.0"
+            echo "PRODID:-//Dilshan-H//srilanka-holidays//EN"
+            echo "CALSCALE:GREGORIAN"
             for file in ics/*.ics; do
               sed -n '/BEGIN:VEVENT/,/END:VEVENT/p' "$file"
             done
             echo "END:VCALENDAR"
           } > "current.ics"
 
+          # Normalize line endings to CRLF
+          python3 -c '
+          from pathlib import Path
+          p = Path("current.ics")
+          data = p.read_bytes()
+          data = data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+          p.write_bytes(data.replace(b"\n", b"\r\n"))
+          '
+
       - name: Create or update the fixed 'current' release
         run: |
           # A single fixed-tag release with persistent URL to the asset
+          CDN_URL="https://cdn.jsdelivr.net/gh/Dilshan-H/srilanka-holidays@main/downloads/ics/current.ics"
+          RELEASE_TITLE="Current Holiday Calendar (${{ steps.years.outputs.range }})"
+          NOTES="Combined holiday calendar, always up to date.
+
+          - Direct download (GitHub release): \`current.ics\` is the stable link.
+          - CDN mirror (jsDelivr): ${CDN_URL}
+
+          CDN cache is automatically purged on release, but may take some time to propagate."
+
           if ! gh release view current > /dev/null 2>&1; then
             gh release create current \
-              --title "ICS Current (${{ steps.years.outputs.range }})" \
-              --notes "Combined holiday calendar, always up to date. \`current.ics\` is the stable link." \
+              --title "${RELEASE_TITLE}" \
+              --notes "${NOTES}" \
               --latest=false
           else
             gh release edit current \
-              --title "Current holiday calendar (${{ steps.years.outputs.range }})"
+              --title "${RELEASE_TITLE}"
           fi
 
           # Upload the asset, replacing the existing one
           gh release upload current "current.ics" --clobber
+
+      - name: Commit current.ics and create PR
+        run: |
+          # git config
+          git config --global user.email "77499497+Dilshan-H@users.noreply.github.com"
+          git config --global user.name "dilshan-h"
+
+          branch_name="current-ics-updates"
+
+          # Checkout branch
+          git fetch origin main
+          git checkout -B "$branch_name" origin/main
+
+          # Copy file
+          mkdir -p downloads/ics
+          cp current.ics downloads/ics/current.ics
+
+          # Commit changes if any
+          if ! git diff --quiet -- downloads/ics/current.ics; then
+            git add downloads/ics/current.ics
+            git commit -m "Update current.ics (${{ steps.years.outputs.range }})"
+            
+            # Force push
+            git push --force-with-lease -u origin "$branch_name"
+
+            # Create a PR only if one doesn't already exist.
+            if ! gh pr view "$branch_name" --repo "$GITHUB_REPOSITORY" --base main > /dev/null 2>&1; then
+              gh pr create \
+                --title "Update current ICS file (${{ steps.years.outputs.range }})" \
+                --body "[Automated PR] Updates current.ics from the latest generated calendar." \
+                --base main \
+                --head "$branch_name"
+            else
+              echo "Existing PR updated with the latest calendar."
+            fi
+          else
+            echo "No changes detected in current.ics. Skipping PR creation."
+          fi
