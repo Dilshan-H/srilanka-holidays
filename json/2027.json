@@ -1,0 +1,273 @@
+[
+  {
+    "uid": "sl_152",
+    "summary": "Tamil Thai Pongal Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-01-15",
+    "end": "2027-01-16"
+  },
+  {
+    "uid": "sl_153",
+    "summary": "Duruthu Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-01-22",
+    "end": "2027-01-23"
+  },
+  {
+    "uid": "sl_154",
+    "summary": "Independence Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-02-04",
+    "end": "2027-02-05"
+  },
+  {
+    "uid": "sl_155",
+    "summary": "Nawam Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-02-20",
+    "end": "2027-02-21"
+  },
+  {
+    "uid": "sl_156",
+    "summary": "Maha Sivarathri Day",
+    "categories": [
+      "Public",
+      "Bank"
+    ],
+    "start": "2027-03-06",
+    "end": "2027-03-07"
+  },
+  {
+    "uid": "sl_157",
+    "summary": "Id-Ul-Fitr (Ramazan Festival Day)",
+    "categories": [
+      "Public",
+      "Bank"
+    ],
+    "start": "2027-03-10",
+    "end": "2027-03-11"
+  },
+  {
+    "uid": "sl_158",
+    "summary": "Madin Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-03-22",
+    "end": "2027-03-23"
+  },
+  {
+    "uid": "sl_159",
+    "summary": "Good Friday",
+    "categories": [
+      "Public",
+      "Bank"
+    ],
+    "start": "2027-03-26",
+    "end": "2027-03-27"
+  },
+  {
+    "uid": "sl_160",
+    "summary": "Day prior to Sinhala & Tamil New Year Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-04-13",
+    "end": "2027-04-14"
+  },
+  {
+    "uid": "sl_161",
+    "summary": "Sinhala & Tamil New Year Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-04-14",
+    "end": "2027-04-15"
+  },
+  {
+    "uid": "sl_162",
+    "summary": "Bak Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-04-20",
+    "end": "2027-04-21"
+  },
+  {
+    "uid": "sl_163",
+    "summary": "May Day (International Workers\u2019 Day)",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-05-01",
+    "end": "2027-05-02"
+  },
+  {
+    "uid": "sl_164",
+    "summary": "Id-Ul-Alha (Hadji Festival Day)",
+    "categories": [
+      "Public",
+      "Bank"
+    ],
+    "start": "2027-05-17",
+    "end": "2027-05-18"
+  },
+  {
+    "uid": "sl_165",
+    "summary": "Vesak Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-05-19",
+    "end": "2027-05-20"
+  },
+  {
+    "uid": "sl_166",
+    "summary": "Day following Vesak Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile",
+      "Poya"
+    ],
+    "start": "2027-05-20",
+    "end": "2027-05-21"
+  },
+  {
+    "uid": "sl_167",
+    "summary": "Poson Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-06-18",
+    "end": "2027-06-19"
+  },
+  {
+    "uid": "sl_168",
+    "summary": "Esala Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-07-18",
+    "end": "2027-07-19"
+  },
+  {
+    "uid": "sl_169",
+    "summary": "Milad-Un-Nabi (Holy Prophet\u2019s Birthday)",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-08-15",
+    "end": "2027-08-16"
+  },
+  {
+    "uid": "sl_170",
+    "summary": "Nikini Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-08-16",
+    "end": "2027-08-17"
+  },
+  {
+    "uid": "sl_171",
+    "summary": "Binara Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-09-15",
+    "end": "2027-09-16"
+  },
+  {
+    "uid": "sl_172",
+    "summary": "Vap Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-10-15",
+    "end": "2027-10-16"
+  },
+  {
+    "uid": "sl_173",
+    "summary": "Deepavali Festival Day",
+    "categories": [
+      "Public",
+      "Bank"
+    ],
+    "start": "2027-10-28",
+    "end": "2027-10-29"
+  },
+  {
+    "uid": "sl_174",
+    "summary": "Il Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-11-13",
+    "end": "2027-11-14"
+  },
+  {
+    "uid": "sl_175",
+    "summary": "Unduvap Full Moon Poya Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Poya"
+    ],
+    "start": "2027-12-13",
+    "end": "2027-12-14"
+  },
+  {
+    "uid": "sl_176",
+    "summary": "Christmas Day",
+    "categories": [
+      "Public",
+      "Bank",
+      "Mercantile"
+    ],
+    "start": "2027-12-25",
+    "end": "2027-12-26"
+  }
+]
