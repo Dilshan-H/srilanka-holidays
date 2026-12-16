@@ -1,0 +1,50 @@
+name: Purge jsDelivr cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "downloads/ics/current.ics"
+  workflow_dispatch:
+
+concurrency:
+  group: jsdelivr-cache-purge
+  cancel-in-progress: true
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr
+        run: |
+          PURGE_URL="https://purge.jsdelivr.net/gh/Dilshan-H/srilanka-holidays@main/downloads/ics/current.ics"
+
+          for attempt in 1 2 3; do
+            echo "==== Attempt $attempt: Purging jsDelivr cache..."
+            response=$(curl -fsS \
+              --connect-timeout 5 \
+              --max-time 15 \
+              "$PURGE_URL") || response=""
+
+            if [[ -n "$response" ]]; then
+              echo "Response: $response"
+
+              if jq -e '
+                .status == "finished"
+                and ([.paths[].throttled] | any | not)
+              ' <<< "$response" > /dev/null; then
+                echo "Purge confirmed."
+                exit 0
+              fi
+            fi
+
+            if (( attempt < 3 )); then
+              echo "Purge not confirmed. Retrying in 5 seconds..."
+              sleep 5
+            fi
+            
+          done
+
+          echo "Failed to purge jsDelivr cache after 3 attempts." >&2
+          exit 1
