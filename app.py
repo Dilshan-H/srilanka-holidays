@@ -57,11 +57,11 @@ logger.info("Loading environment variables from .env file")
 load_dotenv()
 
 # Define API version
-API_VERSION = "2.0.1"
+API_VERSION = "2.0.2"
 
 # Define year limits
 YEAR_MIN = 2021
-YEAR_MAX = 2026
+YEAR_MAX = 2027
 
 # Get fallback API keys from environment variables
 FALLBACK_API_KEY_HASHES = os.getenv("API_KEYS", "").split(",")
@@ -80,7 +80,7 @@ async def lifespan(app: FastAPI):
     try:
         REDIS_CLIENT = redis_asyncio.Redis(
             host=os.getenv("REDIS_HOST", ""),
-            port=int(os.getenv("REDIS_PORT", 0)),
+            port=int(os.getenv("REDIS_PORT", "0")),
             decode_responses=True,
             username=os.getenv("REDIS_USERNAME", ""),
             password=os.getenv("REDIS_PASSWORD", ""),
@@ -198,10 +198,8 @@ async def get_holiday_info(year: int, month: int, day: int):
             logger.error(
                 "Redis cache failed for %s, falling back to file read", cache_key
             )
-            pass
         except json.JSONDecodeError:
             logger.error("Failed to decode cached data for %s in Redis", cache_key)
-            pass
 
     # If Redis cache is not available or no cache hit, read from file
     if holiday_data is None:
@@ -235,7 +233,7 @@ async def get_holiday_info(year: int, month: int, day: int):
                         logger.info("Cached %s in Redis", cache_key)
                     except redis.RedisError:
                         logger.error("Failed to cache %s in Redis", cache_key)
-                        pass  # Continue without caching if Redis fails
+                        # Continue without caching if Redis fails
         except FileNotFoundError:
             logger.error("Data file not found for year %s", year)
             return (
